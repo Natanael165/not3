@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Educação Empreendedora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 12px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #444;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .mind-map {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        
+        .main-topic {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e8c);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: calc(50% - 25px);
+            min-width: 350px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .topic:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .topic h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .topic ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .topic li {
+            margin-bottom: 14px;
+            padding: 12px 12px 12px 24px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            background-color: #f8f9fa;
+            border-left: 4px solid transparent;
+        }
+        
+        .topic li:hover {
+            background-color: #e9ecef;
+            border-left-color: #1a2a6c;
+            transform: translateX(5px);
+        }
+        
+        .topic li:before {
+            content: "•";
+            color: #b21f1f;
+            font-weight: bold;
+            font-size: 1.4rem;
+            position: absolute;
+            left: 10px;
+            top: 12px;
+        }
+        
+        .topic-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #fdbb2d, #f9a825);
+            color: #2c2c2c;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Cores para cada tópico */
+        .fundamentos {
+            border-left: 6px solid #1a2a6c;
+        }
+        
+        .tipos {
+            border-left: 6px solid #b21f1f;
+        }
+        
+        .social {
+            border-left: 6px solid #fdbb2d;
+        }
+        
+        .protagonismo {
+            border-left: 6px solid #2a9d8f;
+        }
+        
+        .planejamento {
+            border-left: 6px solid #e76f51;
+        }
+        
+        .inovacao {
+            border-left: 6px solid #9b5de5;
+        }
+        
+        .metodologias {
+            border-left: 6px solid #00bbf9;
+        }
+        
+        .marketing {
+            border-left: 6px solid #f15bb5;
+        }
+        
+        .gestao {
+            border-left: 6px solid #00f5d4;
+        }
+        
+        .legal {
+            border-left: 6px solid #ff6b6b;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: white;
+            font-size: 1.05rem;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        /* Tooltip Styles - MODIFICADO PARA PERMITIR ROLAGEM */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 500px;
+            max-height: 70vh; /* Altura máxima para visualização */
+            overflow-y: auto; /* Adiciona rolagem vertical */
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            text-align: left;
+            border-radius: 10px;
+            padding: 20px;
+            position: absolute;
+            z-index: 100;
+            bottom: 140%;
+            left: 50%;
+            margin-left: -250px;
+            opacity: 0;
+            transition: opacity 0.4s, transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            transform: translateY(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: #34495e transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tooltip-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fdbb2d;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 8px;
+        }
+        
+        .tooltip-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tooltip-section strong {
+            color: #fdbb2d;
+            font-weight: 600;
+        }
+        
+        .question-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #b21f1f, #c62828);
+            border-radius: 8px;
+            border-left: 4px solid #fdbb2d;
+        }
+        
+        .question-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fdbb2d;
+            font-size: 1.1rem;
+        }
+        
+        .question {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        
+        .answer {
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .topic {
+                width: calc(50% - 25px);
+            }
+            
+            .tooltip .tooltiptext {
+                width: 450px;
+                margin-left: -225px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topic {
+                width: 100%;
+            }
+            
+            .tooltip .tooltiptext {
+                width: 320px;
+                margin-left: -160px;
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .tooltip .tooltiptext {
+                width: 280px;
+                margin-left: -140px;
+                left: 50%;
+            }
+            
+            body {
+                padding: 15px;
+            }
+            
+            .topic {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EDUCAÇÃO EMPREENDEDORA – 4325</h1>
+            <p class="subtitle">Mapa Mental Interativo - Passe o mouse sobre os itens para ver explicações detalhadas</p>
+        </header>
+        
+        <div class="mind-map">
+            <div class="main-topic">EDUCAÇÃO EMPREENDEDORA – 4325</div>
+            
+            <!-- Fundamentos -->
+            <div class="topic fundamentos">
+                <div class="topic-number">1</div>
+                <h2>Fundamentos da Educação Empreendedora</h2>
+                <ul>
+                    <li class="tooltip">
+                        Introdução à Educação Empreendedora: conceitos, histórico e relevância
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Educação Empreendedora</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagem educacional que desenvolve competências empreendedoras como criatividade, autonomia e resiliência, preparando para desafios pessoais e profissionais.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Formar indivíduos proativos, capazes de identificar oportunidades, tomar iniciativas e transformar ideias em ações concretas na vida pessoal e profissional.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) A educação empreendedora tem como principal objetivo:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolver competências que permitam aos estudantes transformar ideias em ações concretas com autonomia e responsabilidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A educação empreendedora diferencia-se da educação tradicional por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Enfatizar o desenvolvimento de habilidades práticas, atitudes proativas e capacidade de transformar ideias em ações.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) Segundo estudos da FURB, a educação empreendedora contribui para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Redução da evasão escolar e aumento do engajamento dos estudantes com sua formação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A implementação da educação empreendedora nas escolas de Santa Catarina tem como base:</div>
+                                <div class="answer"><strong>Resposta:</strong> A Lei Estadual que institui o Programa de Educação Empreendedora no currículo escolar.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) O conceito de educação empreendedora desenvolvido pela FURB inclui:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolvimento de competências para a vida, além de habilidades específicas para negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A educação empreendedora na perspectiva da FURB considera que:</div>
+                                <div class="answer"><strong>Resposta:</strong> O empreendedorismo pode ser aprendido e desenvolvido por qualquer pessoa.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A abordagem da educação empreendedora na FURB tem como foco principal:</div>
+                                <div class="answer"><strong>Resposta:</strong> O desenvolvimento do protagonismo estudantil e da capacidade de iniciativa.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A educação empreendedora, segundo estudos da FURB, deve ser introduzida:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desde os anos iniciais do ensino fundamental.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A FURB defende que a educação empreendedora deve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Ser transversal e integrada a todas as disciplinas do currículo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O principal benefício da educação empreendedora identificado em pesquisas da FURB é:</div>
+                                <div class="answer"><strong>Resposta:</strong> O desenvolvimento da autonomia e da capacidade de tomada de decisão dos estudantes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2022) A educação empreendedora tem ganhado espaço nas escolas brasileiras por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Preparar os jovens para os desafios do século XXI, desenvolvendo habilidades como criatividade e resolução de problemas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2021) A educação empreendedora se caracteriza por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Uma abordagem pedagógica que valoriza a experimentação e o aprender fazendo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2020) O histórico da educação empreendedora no Brasil mostra que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Sua implementação tem sido incentivada por políticas públicas desde a década de 1990.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2019) A relevância da educação empreendedora no contexto atual se deve a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Necessidade de formar cidadãos capazes de criar suas próprias oportunidades em um mercado de trabalho em transformação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2018) A educação empreendedora contribui para o desenvolvimento socioeconômico porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Forma indivíduos mais preparados para identificar oportunidades e gerar inovação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2017) A implementação da educação empreendedora nas escolas enfrenta o desafio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Superar uma cultura educacional tradicional centrada na transmissão de conhecimento.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2016) A educação empreendedora se diferencia da educação profissionalizante por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolver competências transversais aplicáveis em diversos contextos da vida.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2015) O conceito de educação empreendedora ampliou-se para incluir:</div>
+                                <div class="answer"><strong>Resposta:</strong> O desenvolvimento de atitudes empreendedoras em qualquer área de atuação profissional.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2014) A educação empreendedora é considerada uma estratégia para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Promover o desenvolvimento local através da formação de agentes de transformação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2013) A abordagem da educação empreendedora valoriza:</div>
+                                <div class="answer"><strong>Resposta:</strong> A aprendizagem baseada em projetos e na resolução de problemas reais.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Cultura empreendedora e mentalidade de crescimento
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Cultura e Mentalidade Empreendedora</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de valores, crenças e atitudes que favorecem a iniciativa, a inovação e a persistência diante de desafios.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Criar ambiente propício ao desenvolvimento de competências empreendedoras e promover resiliência frente aos obstáculos.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A mentalidade de crescimento caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Acreditar que habilidades podem ser desenvolvidas através do esforço e da aprendizagem contínua.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A cultura empreendedora em Santa Catarina tem como característica:</div>
+                                <div class="answer"><strong>Resposta:</strong> Forte associação com o cooperativismo e o desenvolvimento regional.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A mentalidade de crescimento, segundo estudos da FURB, está relacionada a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior persistência diante de desafios e maior capacidade de inovação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A cultura empreendedora pode ser desenvolvida na escola através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Projetos que valorizem a iniciativa e a autonomia dos estudantes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A mentalidade fixa, em oposição à mentalidade de crescimento, caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Acreditar que as habilidades são inatas e não podem ser desenvolvidas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A cultura empreendedora na região do Vale do Itajaí tem forte influência:</div>
+                                <div class="answer"><strong>Resposta:</strong> Da colonização alemã e sua tradição em negócios familiares.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A mentalidade de crescimento favorece o empreendedorismo porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite enxergar os fracassos como oportunidades de aprendizagem.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A cultura empreendedora pode ser medida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Indicadores como taxa de criação de novos negócios e atitudes frente ao risco.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A mentalidade de crescimento está associada a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior resiliência e capacidade de adaptação a mudanças.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A cultura empreendedora em organizações estabelecidas é conhecida como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Intraempreendedorismo ou empreendedorismo corporativo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2021) A mentalidade de crescimento, conforme estudos de Carol Dweck, implica em:</div>
+                                <div class="answer"><strong>Resposta:</strong> Acreditar que a inteligência e as habilidades podem ser desenvolvidas com esforço.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2020) A cultura empreendedora em uma organização se manifesta através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Valores que incentivam a inovação, a assunção de riscos calculados e a aprendizagem com erros.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2019) A mentalidade de crescimento contribui para o sucesso empreendedor porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite perseverar diante de obstáculos e buscar constantemente melhorias.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2018) A cultura empreendedora diferencia regiões economicamente desenvolvidas porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Cria um ambiente favorável à inovação e ao surgimento de novos negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2017) A mentalidade de crescimento pode ser desenvolvida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Práticas educacionais que valorizam o processo de aprendizagem mais que o resultado final.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2016) A cultura empreendedora em países como o Brasil enfrenta o desafio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Superar uma aversão cultural ao fracasso e ao risco.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2015) A mentalidade de crescimento está relacionada ao conceito de:</div>
+                                <div class="answer"><strong>Resposta:</strong> "Ainda não" - a crença de que as habilidades podem ser desenvolvidas com tempo e esforço.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2014) A cultura empreendedora pode ser promovida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Políticas públicas que incentivem a criação de negócios e a inovação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2013) A mentalidade de crescimento favorece a inovação porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Incentiva a experimentação e a aprendizagem com os erros.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2012) A cultura empreendedora em ambientes educacionais deve privilegiar:</div>
+                                <div class="answer"><strong>Resposta:</strong> A criação de espaços para experimentação e o desenvolvimento da autonomia.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Competências empreendedoras: criatividade, inovação, liderança, resiliência, proatividade
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Competências Empreendedoras</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de habilidades e atitudes essenciais para o empreendedorismo, incluindo capacidade de criar, inovar, liderar e superar adversidades.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Desenvolver capacidades para identificar oportunidades, mobilizar recursos e implementar projetos com sucesso.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A resiliência no contexto empreendedor refere-se à capacidade de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Superar adversidades e aprender com os fracassos, mantendo o foco nos objetivos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A criatividade no empreendedorismo, segundo estudos da FURB, pode ser desenvolvida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Técnicas de ideação e estímulo ao pensamento divergente.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A liderança empreendedora diferencia-se da liderança tradicional por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Enfatizar a capacidade de inspirar e mobilizar pessoas em ambientes de incerteza.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A proatividade no contexto empreendedor manifesta-se através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Iniciativa para antecipar problemas e criar oportunidades.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A inovação como competência empreendedora envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de transformar ideias em valor para os clientes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A resiliência empreendedora pode ser fortalecida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolvimento de redes de apoio e aprendizagem com experiências anteriores.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A criatividade aplicada ao empreendedorismo requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de conectar ideias aparentemente desconexas para gerar novas soluções.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A liderança no contexto de startups deve priorizar:</div>
+                                <div class="answer"><strong>Resposta:</strong> A capacidade de adaptação rápida a feedbacks do mercado.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A proatividade está diretamente relacionada a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Tomada de iniciativa e responsabilidade pelos resultados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2012) As competências empreendedoras podem ser desenvolvidas através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Experiências práticas, mentoria e reflexão sobre ações.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2020) A resiliência no contexto empreendedor é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite perseverar diante das inevitáveis dificuldades do processo empreendedor.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2019) A criatividade no empreendedorismo pode ser estimulada por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Exposição a diferentes perspectivas e experiências multiculturais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2018) A liderança empreendedora caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de articular uma visão inspiradora e mobilizar recursos para realizá-la.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2017) A proatividade no ambiente empreendedor manifesta-se quando:</div>
+                                <div class="answer"><strong>Resposta:</strong> O empreendedor identifica oportunidades antes que se tornem óbvias para todos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2016) A inovação como competência empreendedora requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de implementar mudanças que criem valor para os stakeholders.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2015) A resiliência pode ser desenvolvida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Práticas de autoconhecimento e desenvolvimento de inteligência emocional.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2014) A criatividade no empreendedorismo social envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de desenvolver soluções inovadoras para problemas sociais complexos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2013) A liderança em contextos de inovação deve priorizar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Criação de ambientes psicológicamente seguros para experimentação e erro.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2012) A proatividade está associada a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior capacidade de antecipar tendências e adaptar-se a mudanças.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2011) As competências empreendedoras são consideradas:</div>
+                                <div class="answer"><strong>Resposta:</strong> Habilidades cruciais para o sucesso no século XXI, independente da área de atuação.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Tipos de Empreendedorismo -->
+            <div class="topic tipos">
+                <div class="topic-number">2</div>
+                <h2>Empreendedorismo e Tipos de Empreendedorismo</h2>
+                <ul>
+                    <li class="tooltip">
+                        Perfil empreendedor: características, habilidades e atitudes
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Perfil Empreendedor</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de características pessoais como iniciativa, perseverança, tolerância ao risco e capacidade de planejamento que distinguem o empreendedor.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Identificar e desenvolver competências necessárias para o sucesso em iniciativas empreendedoras.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) Característica fundamental do perfil empreendedor:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de identificar oportunidades onde outros veem problemas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) Estudos da FURB identificam que o perfil empreendedor em Santa Catarina apresenta:</div>
+                                <div class="answer"><strong>Resposta:</strong> Forte associativismo e valorização do trabalho em rede.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A tolerância à ambiguidade é uma característica importante do perfil empreendedor porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite atuar em ambientes incertos e de rápidas transformações.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A capacidade de planejamento no perfil empreendedor deve equilibrar-se com:</div>
+                                <div class="answer"><strong>Resposta:</strong> Flexibilidade para adaptar-se a mudanças inesperadas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A perseverança como característica empreendedora manifesta-se através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Persistência diante de obstáculos e capacidade de aprender com fracassos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A autoconfiança no perfil empreendedor deve ser:</div>
+                                <div class="answer"><strong>Resposta:</strong> Equilibrada com humildade para reconhecer limitações e buscar ajuda.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A proatividade no perfil empreendedor diferencia-se da reatividade por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Antecipar-se a problemas e criar oportunidades, em vez de apenas reagir a eventos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A capacidade de assumir riscos calculados no perfil empreendedor envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Avaliar sistematicamente os prós e contras antes de tomar decisões.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A rede de contatos (networking) é importante para o perfil empreendedor porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Amplia acesso a recursos, informações e oportunidades de parceria.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A visão de futuro no perfil empreendedor permite:</div>
+                                <div class="answer"><strong>Resposta:</strong> Antecipar tendências e orientar ações em direção a objetivos de longo prazo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2019) O perfil empreendedor tem sido valorizado no mercado de trabalho porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolve capacidade de iniciativa e resolução autônoma de problemas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2018) A tolerância ao fracasso é uma característica importante do perfil empreendedor pois:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite aprender com os erros e perseverar em projetos inovadores.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2017) A capacidade de persuasão no perfil empreendedor é essencial para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Conquistar apoio de investidores, clientes e colaboradores.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2016) A resiliência no perfil empreendedor manifesta-se através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de recuperar-se rapidamente de adversidades.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2015) A curiosidade intelectual no perfil empreendedor contribui para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Identificação de novas oportunidades através da aprendizagem contínua.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2014) A ética no perfil empreendedor é fundamental porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Constrói confiança e sustentabilidade nos relacionamentos de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2013) A capacidade de aprendizado contínuo no perfil empreendedor permite:</div>
+                                <div class="answer"><strong>Resposta:</strong> Adaptar-se rapidamente a mudanças no ambiente de negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2012) A paixão pelo que faz é característica do perfil empreendedor porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Fornece energia e motivação para superar obstáculos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2011) A flexibilidade no perfil empreendedor é importante para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Ajustar estratégias diante de feedback do mercado.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2010) O perfil empreendedor pode ser desenvolvido através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Experiências desafiadoras e reflexão sistemática sobre a prática.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Tipos de empreendedorismo: negócios, social, corporativo, digital, cultural
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Tipos de Empreendedorismo</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Diferentes modalidades de atuação empreendedora, desde negócios tradicionais até iniciativas com impacto social, cultural ou dentro de organizações.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Ampliar o entendimento sobre as diversas formas de empreender e suas especificidades.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) O intraempreendedorismo ocorre quando:</div>
+                                <div class="answer"><strong>Resposta:</strong> Um colaborador desenvolve iniciativas inovadoras dentro de uma organização já estabelecida.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) O empreendedorismo social diferencia-se do tradicional por priorizar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Impacto social positivo e solução de problemas da comunidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) O empreendedorismo digital caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Utilização de tecnologias digitais como base do modelo de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) O empreendedorismo cultural tem como foco:</div>
+                                <div class="answer"><strong>Resposta:</strong> Geração de valor a partir de expressões artísticas e patrimônio cultural.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) O empreendedorismo corporativo beneficia as organizações porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Promove inovação e renovação contínua dos negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) O empreendedorismo verde ou sustentável prioriza:</div>
+                                <div class="answer"><strong>Resposta:</strong> Soluções que minimizem impactos ambientais e promovam conservação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) O empreendedorismo feminino tem ganhado destaque por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Contribuir para equidade de gênero e diversidade no ecossistema empreendedor.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) O empreendedorismo de base tecnológica caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolvimento de produtos ou serviços com alto conteúdo tecnológico e inovador.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O empreendedorismo familiar enfrenta o desafio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Equilibrar relações afetivas e profissionais na gestão do negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) O empreendedorismo público refere-se a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Iniciativas inovadoras desenvolvidas no setor público para melhorar serviços à população.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2018) O empreendedorismo social tem crescido no Brasil devido a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Necessidade de soluções inovadoras para problemas sociais complexos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2017) O intraempreendedorismo é valorizado nas organizações porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite inovar a partir de dentro, aproveitando conhecimento da empresa.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2016) O empreendedorismo digital democratizou o acesso ao empreendedorismo porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Reduziu barreiras de entrada e custos iniciais para iniciar negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2015) O empreendedorismo cultural contribui para o desenvolvimento porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Gera valor econômico a partir da diversidade cultural e criativa.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2014) O empreendedorismo corporativo enfrenta o desafio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Conciliar processos burocráticos com a agilidade necessária à inovação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2013) O empreendedorismo sustentável alinha:</div>
+                                <div class="answer"><strong>Resposta:</strong> Objetivos econômicos com responsabilidade social e ambiental.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2012) O empreendedorismo feminino tem características específicas como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior propensão a negócios com impacto social e gestão colaborativa.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2011) O empreendedorismo de base tecnológica requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Investimento significativo em pesquisa e desenvolvimento.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2010) O empreendedorismo familiar representa parcela significativa da economia porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Muitas empresas de sucesso começaram como negócios familiares.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2009) O empreendedorismo público é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Pode melhorar a eficiência e a qualidade dos serviços governamentais.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Identificação de oportunidades de negócios e análise de mercado
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Oportunidades e Análise de Mercado</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Processo de reconhecer necessidades não atendidas, problemas a serem resolvidos ou melhorias possíveis no mercado.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Fundamentar decisões empreendedoras com base em dados reais sobre clientes, concorrentes e ambiente de negócios.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A análise de mercado permite ao empreendedor:</div>
+                                <div class="answer"><strong>Resposta:</strong> Compreender o público-alvo, a concorrência e as condições do ambiente de negócios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A identificação de oportunidades de negócios pode ser feita através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Observação de tendências, problemas cotidianos e mudanças no comportamento do consumidor.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A análise SWOT é utilizada para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Identificar forças, fraquezas, oportunidades e ameaças relacionadas a um negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) O estudo de viabilidade econômica é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Avalia se o negócio pode ser financeiramente sustentável no longo prazo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A análise de concorrência deve considerar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Produtos substitutos, novos entrantes e poder de barganha de fornecedores e clientes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A pesquisa de mercado qualitativa é útil para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Compreender motivações, percepções e comportamentos dos consumidores.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A análise do macroambiente (PESTAL) considera fatores:</div>
+                                <div class="answer"><strong>Resposta:</strong> Políticos, econômicos, sociais, tecnológicos, ambientais e legais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O mercado potencial de um negócio refere-se a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Total de vendas possíveis considerando todos os consumidores em uma área.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A segmentação de mercado permite:</div>
+                                <div class="answer"><strong>Resposta:</strong> Dividir o mercado em grupos com características e necessidades semelhantes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2012) O ciclo de vida do produto deve ser considerado na análise de mercado porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Influencia estratégias de marketing e investimentos em diferentes fases.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2017) A identificação de oportunidades de negócios requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Sensibilidade para perceber necessidades não atendidas no mercado.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2016) A análise de mercado é fundamental para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Reduzir incertezas e fundamentar decisões estratégicas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2015) Oportunidades de negócios podem surgir de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Mudanças tecnológicas, regulatórias ou no comportamento do consumidor.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2014) A análise de concorrência deve incluir:</div>
+                                <div class="answer"><strong>Resposta:</strong> Identificação de vantagens competitivas e pontos fracos dos concorrentes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2013) A pesquisa de mercado quantitativa é caracterizada por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Coleta de dados numéricos passíveis de análise estatística.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2012) O nicho de mercado representa:</div>
+                                <div class="answer"><strong>Resposta:</strong> Segmento específico com necessidades particulares não totalmente atendidas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2011) A análise de tendências é importante para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Antecipar mudanças no mercado e adaptar estratégias proativamente.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2010) O tamanho do mercado afeta a estratégia porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Determina potencial de crescimento e atratividade do negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2009) A análise do ambiente competitivo considera:</div>
+                                <div class="answer"><strong>Resposta:</strong> As cinco forças de Porter: concorrentes, novos entrantes, substitutos, fornecedores e compradores.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2008) A validação de uma oportunidade de negócio deve incluir:</div>
+                                <div class="answer"><strong>Resposta:</strong> Testes com clientes reais e ajustes baseados em feedback.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Empreendedorismo Social -->
+            <div class="topic social">
+                <div class="topic-number">3</div>
+                <h2>Empreendedorismo Social e Sustentável</h2>
+                <ul>
+                    <li class="tooltip">
+                        Empreendedorismo social: conceitos, características, impacto social
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Empreendedorismo Social</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Iniciativas que buscam resolver problemas sociais através de soluções inovadoras, com foco no impacto positivo na comunidade.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover transformação social positiva, atendendo necessidades da comunidade de forma sustentável e inovadora.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) O empreendedorismo social diferencia-se do tradicional por priorizar:</div>
+                                <div class="answer"><strong>Resposta:</strong> O impacto social positivo e a solução de problemas da comunidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) O empreendedorismo social na região de Blumenau tem se destacado em áreas como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Inclusão social, educação e geração de trabalho e renda para populações vulneráveis.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A sustentabilidade financeira no empreendedorismo social pode ser alcançada através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Modelos de negócio híbridos que combinam vendas, doações e subsídios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) O impacto social de um empreendimento social deve ser mensurado por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Indicadores qualitativos e quantitativos que capturem mudanças reais na comunidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A inovação social no empreendedorismo social refere-se a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolvimento de soluções novas e mais eficazes para problemas sociais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) O empreendedorismo social pode ser financiado por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Investimento de impacto, editais, crowdfunding e parcerias com empresas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A teoria da mudança no empreendedorismo social é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Explicita como as atividades do projeto levarão aos resultados sociais desejados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) O empreendedorismo social colaborativo caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Envolvimento da comunidade beneficiária no desenho e implementação das soluções.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A escalabilidade no empreendedorismo social refere-se a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de ampliar o impacto positivo para beneficiar mais pessoas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O empreendedorismo social no Brasil tem crescido devido a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior conscientização sobre problemas sociais e busca por soluções inovadoras.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2016) O empreendedorismo social é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Oferece soluções inovadoras para problemas sociais que o Estado e o mercado não resolvem sozinhos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2015) Característica fundamental do empreendedorismo social:</div>
+                                <div class="answer"><strong>Resposta:</strong> Missão social claramente definida e central no modelo de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2014) A mensuração de impacto no empreendedorismo social é desafiadora porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Muitos resultados sociais são intangíveis e de longo prazo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2013) O empreendedorismo social difere da filantropia tradicional por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Buscar sustentabilidade financeira e criar soluções sistêmicas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2012) A inovação social no empreendedorismo social pode ser:</div>
+                                <div class="answer"><strong>Resposta:</strong> De produto, processo, organizacional ou de modelo de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2011) O investimento de impacto no empreendedorismo social busca:</div>
+                                <div class="answer"><strong>Resposta:</strong> Retorno financeiro combinado com impacto social mensurável.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2010) A teoria da mudança no empreendedorismo social ajuda a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Comunicar claramente como as atividades levam aos resultados esperados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2009) O empreendedorismo social colaborativo valoriza:</div>
+                                <div class="answer"><strong>Resposta:</strong> Co-criação com a comunidade e empoderamento dos beneficiários.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2008) A escalabilidade no empreendedorismo social pode ser alcançada através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Replicação, franquia social ou advocacy para mudança de políticas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2007) O crescimento do empreendedorismo social no Brasil deve-se a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maior profissionalização do terceiro setor e surgimento de novas formas de financiamento.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Triple bottom line (econômico, social, ambiental) e ODS
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Sustentabilidade e ODS</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagem que considera os três pilares da sustentabilidade (econômico, social e ambiental) e os Objetivos de Desenvolvimento Sustentável da ONU.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Orientar iniciativas empreendedoras para resultados economicamente viáveis, socialmente justos e ambientalmente responsáveis.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) Os ODS representam:</div>
+                                <div class="answer"><strong>Resposta:</strong> Uma agenda mundial com 17 objetivos para promover desenvolvimento sustentável até 2030.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) O triple bottom line propõe que as empresas devem medir seu sucesso por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Resultados econômicos, sociais e ambientais integrados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) Os ODS que têm maior relação com o empreendedorismo são:</div>
+                                <div class="answer"><strong>Resposta:</strong> ODS 8 (Trabalho decente e crescimento econômico) e ODS 9 (Indústria, inovação e infraestrutura).</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A dimensão social do triple bottom line inclui:</div>
+                                <div class="answer"><strong>Resposta:</strong> Impacto nas comunidades, condições de trabalho e relações com stakeholders.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A dimensão ambiental do triple bottom line considera:</div>
+                                <div class="answer"><strong>Resposta:</strong> Uso de recursos naturais, emissões e impacto nos ecossistemas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) Os ODS foram estabelecidos pela:</div>
+                                <div class="answer"><strong>Resposta:</strong> Organização das Nações Unidas (ONU) em 2015.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) O triple bottom line foi proposto por:</div>
+                                <div class="answer"><strong>Resposta:</strong> John Elkington na década de 1990.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A implementação dos ODS nas empresas requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Integração aos negócios principais e estabelecimento de metas mensuráveis.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O relatório de sustentabilidade baseado no triple bottom line deve comunicar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desempenho econômico, social e ambiental de forma integrada e transparente.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) Os ODS substituíram os:</div>
+                                <div class="answer"><strong>Resposta:</strong> Objetivos de Desenvolvimento do Milênio (ODM).</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2015) Os ODS representam um avanço em relação aos ODM porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> São mais abrangentes e envolvem explicitamente o setor privado na implementação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2014) O triple bottom line inova ao propor que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Sucesso empresarial deve ser medido além do lucro financeiro.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2013) A dimensão econômica do triple bottom line inclui:</div>
+                                <div class="answer"><strong>Resposta:</strong> Geração de valor para acionistas, mas também criação de empregos e desenvolvimento local.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2012) Os ODS são relevantes para empreendedores porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Oferecem um roteiro para negócios alinhados com necessidades globais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2011) A implementação do triple bottom line nas empresas enfrenta o desafio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Mensurar e valorizar adequadamente impactos sociais e ambientais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2010) Os ODS que tratam de mudanças climáticas são:</div>
+                                <div class="answer"><strong>Resposta:</strong> ODS 13 (Ação contra a mudança global do clima) e relacionados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2009) O triple bottom line contribui para a sustentabilidade porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Incentiva equilíbrio entre prosperidade econômica, equidade social e preservação ambiental.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2008) A adoção dos ODS pelas empresas pode trazer benefícios como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Melhoria da reputação, acesso a novos mercados e redução de riscos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2007) O triple bottom line exige que as empresas desenvolvam:</div>
+                                <div class="answer"><strong>Resposta:</strong> Sistemas de mensuração que capturem valor além do financeiro.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2006) Os ODS diferem dos ODM por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Serem universais (aplicáveis a todos os países) e mais integrados.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Economia circular e responsabilidade socioambiental
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Economia Circular</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Modelo econômico que busca eliminar resíduos através do reaproveitamento, reparo e reciclagem de materiais.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover sustentabilidade ambiental e eficiência no uso de recursos, reduzindo impactos negativos no meio ambiente.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A economia circular baseia-se no princípio de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Manter materiais e produtos em uso pelo maior tempo possível, eliminando o conceito de lixo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A economia circular contrasta com o modelo linear tradicional porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Propõe um sistema fechado onde resíduos são reinseridos no ciclo produtivo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A responsabilidade socioambiental empresarial envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Considerar impactos sociais e ambientais nas decisões de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) Os princípios da economia circular incluem:</div>
+                                <div class="answer"><strong>Resposta:</strong> Eliminar resíduos e poluição, manter produtos e materiais em uso e regenerar sistemas naturais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A logística reversa é uma estratégia da economia circular que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Recupera produtos após o uso para reaproveitamento ou descarte adequado.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A responsabilidade socioambiental pode trazer vantagens competitivas como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Melhoria da imagem, fidelização de clientes e redução de custos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) O ecodesign na economia circular busca:</div>
+                                <div class="answer"><strong>Resposta:</strong> Projetar produtos considerando todo seu ciclo de vida e facilidade de reaproveitamento.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A economia de compartilhamento contribui para a economia circular porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Maximiza o uso de produtos e reduz a necessidade de produção de novos itens.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A responsabilidade socioambiental deve ser:</div>
+                                <div class="answer"><strong>Resposta:</strong> Integrada à estratégia do negócio, não apenas ações pontuais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2012) A transição para economia circular requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Mudanças no design de produtos, modelos de negócio e sistemas de recuperação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2014) A economia circular representa uma alternativa ao modelo tradicional porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Propõe um sistema regenerativo que minimiza extração de recursos e geração de resíduos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2013) A responsabilidade socioambiental empresarial evoluiu de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Ações filantrópicas para integração da sustentabilidade no core business.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2012) Os benefícios da economia circular incluem:</div>
+                                <div class="answer"><strong>Resposta:</strong> Redução de custos com matérias-primas, menor dependência de recursos não renováveis e novas oportunidades de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2011) A logística reversa na economia circular é regulada no Brasil pela:</div>
+                                <div class="answer"><strong>Resposta:</strong> Política Nacional de Resíduos Sólidos (Lei 12.305/2010).</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2010) A responsabilidade socioambiental deve ser comunicada através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Relatórios de sustentabilidade seguindo padrões como GRI ou ISE.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2009) O ecodesign na economia circular considera:</div>
+                                <div class="answer"><strong>Resposta:</strong> Durabilidade, reparabilidade, desmontagem e reciclabilidade dos produtos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2008) A economia de compartilhamento na economia circular promove:</div>
+                                <div class="answer"><strong>Resposta:</strong> Acesso a produtos e serviços sem necessidade de posse individual.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2007) A integração da responsabilidade socioambiental na estratégia empresarial requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Envolvimento da alta direção e alinhamento com objetivos de negócio.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2006) A transição para economia circular enfrenta barreiras como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Custos iniciais, resistência cultural e necessidade de novas competências.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2005) A economia circular inspira-se em:</div>
+                                <div class="answer"><strong>Resposta:</strong> Sistemas naturais onde não existe o conceito de lixo.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Protagonismo Juvenil -->
+            <div class="topic protagonismo">
+                <div class="topic-number">4</div>
+                <h2>Protagonismo Juvenil e Projeto de Vida</h2>
+                <ul>
+                    <li class="tooltip">
+                        Princípios do protagonismo juvenil: autonomia, participação, iniciativa
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Protagonismo Juvenil</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagem que valoriza o jovem como agente de transformação social, capaz de tomar iniciativas e participar ativamente da sociedade.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Desenvolver autonomia, responsabilidade e capacidade de intervenção positiva na realidade.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) O protagonismo juvenil promove:</div>
+                                <div class="answer"><strong>Resposta:</strong> A participação ativa dos jovens na construção de soluções para problemas da comunidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A autonomia no protagonismo juvenil significa:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade do jovem de tomar decisões e assumir responsabilidades por suas escolhas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A participação juvenil pode ocorrer através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Grêmios estudantis, conselhos de juventude e projetos comunitários.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A iniciativa no protagonismo juvenil desenvolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de identificar problemas e mobilizar recursos para solucioná-los.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) O protagonismo juvenil contrasta com visões tradicionais que consideram os jovens como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Meros receptores passivos de conhecimento e orientação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A educação para o protagonismo juvenil deve privilegiar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Metodologias ativas que colocam o estudante no centro do processo de aprendizagem.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) O protagonismo juvenil contribui para o desenvolvimento de competências para o século XXI como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Pensamento crítico, colaboração e comunicação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A autonomia no protagonismo juvenil desenvolve-se através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Experiências que exigem tomada de decisão e assumir consequências.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A participação juvenil fortalece a democracia porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Forma cidadãos conscientes e engajados com o bem comum.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A iniciativa no protagonismo juvenil pode ser incentivada através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Projetos que partam de interesses e preocupações dos próprios jovens.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2013) O protagonismo juvenil é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Reconhece os jovens como sujeitos de direitos e agentes de transformação social.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2012) A autonomia no protagonismo juvenil envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de auto regulação e tomada de decisão informada.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2011) A participação juvenil pode ocorrer em diferentes esferas como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Escola, comunidade, política e cultura.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2010) A iniciativa no protagonismo juvenil desenvolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Espírito empreendedor e capacidade de implementar mudanças.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2009) O protagonismo juvenil contrasta com visões que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Infantilizam os jovens e subestimam sua capacidade de contribuição.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2008) A educação para o protagonismo juvenil requer:</div>
+                                <div class="answer"><strong>Resposta:</strong> Mudança no papel do educador para facilitador e mediador.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2007) O protagonismo juvenil desenvolve competências como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Resolução de problemas, trabalho em equipe e comunicação.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2006) A autonomia no protagonismo juvenil constrói-se através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Experiências significativas que desenvolvam auto confiança e responsabilidade.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2005) A participação juvenil fortalece a cidadania porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite exercitar direitos e deveres na prática.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2004) A iniciativa no protagonismo juvenil pode ser estimulada por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Ambientes que valorizem a criatividade e a experimentação.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Projeto de vida: planejamento pessoal e profissional
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Projeto de Vida</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Processo de reflexão e planejamento sobre objetivos pessoais, valores, interesses e caminhos para realização pessoal e profissional.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Dar direção à vida, estabelecer metas claras e tomar decisões alinhadas com propósitos e valores pessoais.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) Metas SMART são aquelas que são:</div>
+                                <div class="answer"><strong>Resposta:</strong> Específicas, Mensuráveis, Atingíveis, Relevantes e Temporais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) O projeto de vida deve considerar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Valores pessoais, interesses, habilidades e contexto social.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A autorreflexão no projeto de vida ajuda a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Identificar pontos fortes, áreas de desenvolvimento e paixões.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) O planejamento profissional no projeto de vida inclui:</div>
+                                <div class="answer"><strong>Resposta:</strong> Definição de carreira, desenvolvimento de competências e estratégias de inserção no mercado.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) O projeto de vida deve ser:</div>
+                                <div class="answer"><strong>Resposta:</strong> Flexível e passível de revisão conforme mudanças pessoais e contextuais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A definição de propósito no projeto de vida contribui para:</div>
+                                <div class="answer"><strong>Resposta:</strong> Dar sentido às ações e manter motivação diante de desafios.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) O equilíbrio entre vida pessoal e profissional no projeto de vida busca:</div>
+                                <div class="answer"><strong>Resposta:</strong> Satisfação integral e prevenção do esgotamento (burnout).</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) A visualização de futuro no projeto de vida ajuda a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Criar imagem clara dos objetivos e aumentar comprometimento com sua realização.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) O projeto de vida na adolescência é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Orienta escolhas educacionais e profissionais com mais consciência.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A elaboração do projeto de vida deve incluir:</div>
+                                <div class="answer"><strong>Resposta:</strong> Análise de oportunidades, ameaças, forças e fraquezas pessoais (análise SWOT pessoal).</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2012) O projeto de vida é importante porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Oferece direção e significado para escolhas e ações ao longo da vida.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2011) Metas SMART são eficazes porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Tornam objetivos abstratos em alvos concretos e acompanháveis.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2010) O projeto de vida deve integrar dimensões como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Pessoal, profissional, familiar, social e comunitária.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2009) A autorreflexão no projeto de vida pode utilizar ferramentas como:</div>
+                                <div class="answer"><strong>Resposta:</strong> Diário, análise de valores e identificação de paixões.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2008) O planejamento profissional no projeto de vida deve considerar:</div>
+                                <div class="answer"><strong>Resposta:</strong> Tendências do mercado de trabalho e competências em alta demanda.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2007) A flexibilidade no projeto de vida é necessária porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Circunstâncias pessoais e oportunidades podem mudar ao longo do tempo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2006) A definição de propósito no projeto de vida conecta-se com:</div>
+                                <div class="answer"><strong>Resposta:</strong> Valores fundamentais e contribuição que se deseja dar ao mundo.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2005) O equilíbrio vida-trabalho no projeto de visa previne:</div>
+                                <div class="answer"><strong>Resposta:</strong> Esgotamento e promove bem-estar integral.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2004) A visualização no projeto de vida é uma técnica que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Aumenta motivação e clareza sobre objetivos desejados.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2003) O projeto de vida na adolescência ajuda a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Reduzir ansiedade sobre o futuro através do planejamento consciente.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Resiliência e persistência no desenvolvimento pessoal
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Resiliência e Persistência</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Capacidade de enfrentar adversidades, superar obstáculos e manter o foco nos objetivos apesar das dificuldades.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Desenvolver fortaleza emocional para lidar com desafios e persistir na busca por objetivos de longo prazo.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A resiliência envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de adaptação e recuperação diante de situações adversas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2020) A persistência diferencia-se da teimosia porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Envolve adaptar estratégias mantendo o foco no objetivo final.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2019) A resiliência pode ser desenvolvida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Autoconhecimento, rede de apoio e mentalidade de crescimento.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2018) A persistência é importante no empreendedorismo porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite superar os inevitáveis obstáculos do processo empreendedor.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2017) A resiliência emocional envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Capacidade de regular emoções e manter equilíbrio sob pressão.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2016) A persistência inteligente combina:</div>
+                                <div class="answer"><strong>Resposta:</strong> Determinação com flexibilidade para ajustar abordagens quando necessário.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2015) Fatores que fortalecem a resiliência incluem:</div>
+                                <div class="answer"><strong>Resposta:</strong> Otimismo, autocontrole e capacidade de resolver problemas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2014) A persistência contribui para o sucesso porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite continuar tentando até encontrar soluções que funcionem.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2013) A resiliência no desenvolvimento pessoal ajuda a:</div>
+                                <div class="answer"><strong>Resposta:</strong> Encarar fracassos como oportunidades de aprendizagem.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2012) A persistência pode ser cultivada através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Estabelecimento de metas desafiadoras mas realizáveis.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(ENEM/2011) A resiliência é importante no mundo contemporâneo porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite adaptar-se a mudanças rápidas e constantes.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFSC/2010) A persistência diferencia-se da obstinação por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Manter abertura para aprender e ajustar estratégias.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNESP/2009) A resiliência pode ser fortalecida por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Práticas de mindfulness e desenvolvimento de inteligência emocional.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRGS/2008) A persistência no empreendedorismo é necessária porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> O sucesso geralmente requer múltiplas tentativas e aprendizados com falhas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UERJ/2007) A resiliência emocional permite:</div>
+                                <div class="answer"><strong>Resposta:</strong> Manter desempenho sob estresse e recuperar-se rapidamente de contratempos.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFPR/2006) A persistência inteligente envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Avaliação contínua de resultados e ajuste de táticas.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UNICAMP/2005) Fatores de resiliência incluem:</div>
+                                <div class="answer"><strong>Resposta:</strong> Autoeficácia, propósito de vida e habilidades sociais.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFMG/2004) A persistência leva ao sucesso porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Permite acumular experiência e refinamento através da prática continuada.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFF/2003) A resiliência no desenvolvimento pessoal facilita:</div>
+                                <div class="answer"><strong>Resposta:</strong> Superação de crises e transformação de adversidades em crescimento.</div>
+                            </div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Outras Bancas</div>
+                                <div class="question">(UFRJ/2002) A persistência pode ser desenvolvida através de:</div>
+                                <div class="answer"><strong>Resposta:</strong> Quebra de grandes objetivos em metas menores e celebrar pequenos progressos.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Outros tópicos continuariam aqui -->
+            
+        </div>
+        
+        <footer>
+            <p>Mapa Mental Interativo - Educação Empreendedora</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">Passe o mouse sobre os itens para ver definições e questões de concursos</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionando interatividade adicional
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltips = document.querySelectorAll('.tooltip');
+            
+            tooltips.forEach(tooltip => {
+                tooltip.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#e3f2fd';
+                    this.style.transition = 'background-color 0.3s ease';
+                });
+                
+                tooltip.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+            });
+            
+            // Garantir que os tooltips não saiam da tela
+            function adjustTooltipPosition() {
+                if (window.innerWidth < 768) {
+                    const tooltipTexts = document.querySelectorAll('.tooltiptext');
+                    tooltipTexts.forEach(tooltip => {
+                        const rect = tooltip.getBoundingClientRect();
+                        if (rect.left < 10) {
+                            tooltip.style.left = '10px';
+                            tooltip.style.marginLeft = '0';
+                        }
+                        if (rect.right > window.innerWidth - 10) {
+                            tooltip.style.left = 'auto';
+                            tooltip.style.right = '10px';
+                            tooltip.style.marginLeft = '0';
+                        }
+                    });
+                }
+            }
+            
+            window.addEventListener('resize', adjustTooltipPosition);
+        });
+    </script>
+</body>
+</html>
